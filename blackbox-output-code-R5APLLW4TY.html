@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Commission Pro - Jhon Sherwin Torillo</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Research Commission">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiUmVzZWFyY2ggQ29tbWlzc2lvbiBQcm8iLCJzaG9ydF9uYW1lIjoiUmVzQ29tbSIsInN0YXJ0X3VybCI6Ii8iLCJkaXNwbGF5Ijoic3RhbmRhbG9uZSIsImJhY2tncm91bmRfY29sb3IiOiIjNjY3ZWVhIiwidGhlbWVfY29sb3IiOiIjNjY3ZWVhIiwiaWNvbnMiOlt7InNyYyI6ImRhdGE6aW1hZ2Uvc3ZnK2ltYWdlYmFzZTY0LFBITjRBRUdBVkFBQU5HZ29CYUZOd1lYQjBhV05oSWpBeUlrOW1iM0p1YjNKMFlXNXZjbTl2SWlCbGNuTjBZWE13SWpBeU1qUXdNVEV3TnpJNU56YzBNRGcwT1RjNU1qQT0iLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #ff6b6b;
+            --success: #51cf66;
+            --warning: #ffd43b;
+            --dark: #2d3748;
+            --light: #f7fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* App Shell */
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+        }
+
+        .nav-item a.active,
+        .nav-item a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        /* Calculator */
+        .calculator-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            margin: 2rem;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .calc-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calc-header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .total-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-align: center;
+            margin: 1rem 0;
+            text-shadow: 0 2px 10px rgba(255,107,107,0.3);
+        }
+
+        /* Service Checkboxes */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-category {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+        }
+
+        .service-category h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            background: #f8f9fa;
+            padding-left: 0.5rem;
+        }
+
+        .service-checkbox {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 30px rgba(102,126,234,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.5);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        /* Client Form */
+        .client-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Templates Section */
+        .templates-section {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .template-card {
+            background: rgba(255,255,255,0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 95%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 2rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        /* PWA Install Prompt */
+        .install-prompt {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(102,126,234,0.4);
+            display: none;
+            z-index: 999;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .modal-content, .modal-content * {
+                visibility: visible;
+            }
+            .modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <nav class="nav-bar">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    Research Commission Pro
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#calculator" class="active">Calculator</a></li>
+                    <li class="nav-item"><a href="#client">Client Form</a></li>
+                    <li class="nav-item"><a href="#templates">Templates</a></li>
+                    <li class="nav-item"><a href="#pricing">Full Pricing</a></li>
+                </ul>
+                <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Main Calculator -->
+        <main id="calculator" class="calculator-card">
+            <div class="calc-header">
+                <h1><i class="fas fa-calculator"></i> Smart Price Calculator</h1>
+                <p>Select your services and get instant quote</p>
+                <div class="total-price" id="totalPrice">₱0</div>
+            </div>
+
+            <div class="service-grid">
+                <!-- Title -->
+                <div class="service-category">
+                    <h3><i class="fas fa-heading"></i> Title & Preliminary</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="150" data-name="Research Title (3-5 options)">
+                        <span>Research Title (3–5 options) - ₱150</span>
+                    </label>
+                </div>
+
+                <!-- Chapter 1 -->
+                <div class="service-category">
+                    <h3><i class="fas fa-book-open"></i> Chapter 1 - Introduction</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="1100" data-name="Complete Chapter 1">
+                        <strong>Complete Chapter 1 - ₱1,100</strong>
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="250" data-name="Background">
+                        Background of the Study - ₱250
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="150" data-name="Problem Statement">
+                        Statement of the Problem - ₱150
+                    </label>
+                </div>
+
+                <!-- Chapter 2 -->
+                <div class="service-category">
+                    <h3><i class="fas fa-search"></i> Chapter 2 - RRL</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="500" data-name="Complete Chapter 2">
+                        <strong>Complete Chapter 2 (10F+10L) - ₱500</strong>
+                    </label>
+                </div>
+
+                <!-- Chapter 3 -->
+                <div class="service-category">
+                    <h3><i class="fas fa-flask"></i> Chapter 3 - Methodology</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="1200" data-name="Complete Chapter 3">
+                        <strong>Complete Chapter 3 - ₱1,200</strong>
+                    </label>
+                </div>
+
+                <!-- Chapter 4 -->
+                <div class="service-category">
+                    <h3><i class="fas fa-chart-bar"></i> Chapter 4 - Results</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="2500" data-name="Ch4 Quantitative A">
+                        <strong>Quantitative Package A - ₱2,500</strong>
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="2000" data-name="Ch4 Quantitative B">
+                        Quantitative Package B - ₱2,000
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="2700" data-name="Ch4 Qualitative A">
+                        <strong>Qualitative Package A - ₱2,700</strong>
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="2200" data-name="Ch4 Qualitative B">
+                        Qualitative Package B - ₱2,200
+                    </label>
+                </div>
+
+                <!-- Chapter 5 -->
+                <div class="service-category">
+                    <h3><i class="fas fa-lightbulb"></i> Chapter 5</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="700" data-name="Complete Chapter 5">
+                        <strong>Complete Chapter 5 - ₱700</strong>
+                    </label>
+                </div>
+
+                <!-- Add-ons -->
+                <div class="service-category">
+                    <h3><i class="fas fa-plus-circle"></i> Add-ons & Extras</h3>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="350" data-name="Formatting">
+                        Formatting - ₱350
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="250" data-name="Excel Encoding">
+                        Excel Encoding - ₱250
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="200" data-name="Alignment">
+                        Alignment - ₱200
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" data-price="300" data-name="Defense Q&A">
+                        Defense Q&A - ₱300
+                    </label>
+                    <label class="service-item">
+                        <input type="number" class="service-checkbox" min="0" data-price="20" data-name="Transcription" style="width: 80px;">
+                        <span>Transcription (₱20/respondent)</span>
+                    </label>
+                    <label class="service-item">
+                        <input type="checkbox" class="service-checkbox" id="rushFee" data-price="350" data-name="Rush Fee">
+                        <strong>Rush Fee - ₱350</strong>
+                    </label>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="generateQuote()">
+                    <i class="fas fa-file-invoice"></i> Generate Quote
+                </button>
+                <button class="btn btn-success" onclick="saveQuote()">
+                    <i class="fas fa-save"></i> Save Quote
+                </button>
+                <button class="btn btn-warning" onclick="clearAll()">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+            </div>
+        </main>
+
+        <!-- Client Information Form -->
+        <section id="client" class="client-form" style="display: none;">
+            <h2 style="text-align: center; margin-bottom: 2rem; color: var(--dark);">
+                <i class="fas fa-user"></i> Client Information
+            </h2>
+            <form id="clientForm">
+                <div class="form-group">
+                    <label>Client Name *</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label>Institution *</label>
+                    <input type="text" id="institution" required>
+                </div>
+                <div class="form-group">
+                    <label>Research Title *</label>
+                    <textarea id="researchTitle" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="clientPhone">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod">
+                        <option>E-Wallet (GCash/Maya)</option>
+                        <option>Bank Transfer</option>
+                        <option>Cash</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Reference ID (Transaction #)</label>
+                    <input type="text" id="refId">
+                </div>
+                <div class="action-buttons">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Generate Receipt
+                    </button>
+                    <button type="button" class="btn btn-warning" onclick="showCalculator()">
+                        <i class="fas fa-calculator"></i> Back to Calculator
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Templates Section -->
+        <section id="templates" class="templates-section" style="display: none;">
+            <h2 style="color: white; text-align: center; margin-bottom: 2rem;">
+                <i class="fas fa-file-alt"></i> Professional Templates
+            </h2>
+            <div class="template-grid">
+                <div class="template-card" onclick="showReceipt()">
+                    <i class="fas fa-receipt" style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;"></i>
+                    <h3>E-Receipt</h3>
+                    <p>Professional receipt generator</p>
+                </div>
+                <div class="template-card" onclick="showCertificate()">
+                    <i class="fas fa-certificate" style="font-size: 3rem; color: var(--warning); margin-bottom: 1rem;"></i>
+                    <h3>Certificate of Analysis</h3>
+                    <p>Official statistical certification</p>
+                </div>
+                <div class="template-card" onclick="showQuoteTemplate()">
+                    <i class="fas fa-file-quote" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Service Quote</h3>
+                    <p>Professional quotation template</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PWA Install Prompt -->
+        <div id="installPrompt" class="install-prompt">
+            <strong>Install Research Commission Pro!</strong>
+            <p>Add to home screen for instant access</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                <button class="btn btn-success" onclick="installApp()">Install</button>
+                <button class="btn btn-warning" onclick="dismissInstall()">Dismiss</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="quoteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Quote</h2>
+                <button class="close" onclick="closeModal('quoteModal')">&times;</button>
+            </div>
+            <div id="quoteContent" style="padding: 2rem;">
+                <!-- Dynamic quote content -->
+            </div>
+            <div style="padding: 0 2rem 2rem;">
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="printQuote()">Print Quote</button>
+                    <button class="btn btn-success" onclick="saveQuoteToStorage()">Save Quote</button>
+                    <button class="btn btn-warning" onclick="shareQuote()">Share</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="receiptModal" class="modal">
+        <div class="modal-content" style="padding: 0;">
+            <div id="receiptContent"></div>
+        </div>
+    </div>
+
+    <div id="certificateModal" class="modal">
+        <div class="modal-content" style="padding: 0;">
+            <div id="certificateContent"></div>
+        </div>
+    </div>
+
+    <!-- Service Worker Registration -->
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('data:text/javascript;base64,LyojKiogU2VydmljZSBXb3JrZXIgKi8KcmVzcG9uZGVudChldmVudCkgPT4gewogIGNvbnN0IGNhY2hlZCBGb250cyA9IFsKICAgICdodHRwczovL2ZvbnRzLmdvb2dsZWFwaXMuY29tL2Nzcz8qJywKICAgICdodHRwczovL2Nkbi5qc3Nkb2xyZWwuY29tL2Zhdmljb24vKiIKICBdOwoKICBldmVudC5yZXNwb25kV2l0aChmZXRjaChldmVudC5yZXF1ZXN0KSk7Cn0=').catch(console.error);
+        }
+
+        // PWA Install
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installPrompt').style.display = 'block';
+        });
+
+        function installApp() {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then(() => {
+                deferredPrompt = null;
+                document.getElementById('installPrompt').style.display = 'none';
+            });
+        }
+
+        function dismissInstall() {
+            document.getElementById('installPrompt').style.display = 'none';
+        }
+
+        // Calculator Logic
+        let selectedServices = [];
+
+        document.addEventListener('change', function(e) {
+            if (e.target.classList.contains('service-checkbox')) {
+                updateCalculator();
+            }
+        });
+
+        function updateCalculator() {
+            selectedServices = [];
+            let total = 0;
+
+            document.querySelectorAll('.service-checkbox:checked').forEach(checkbox => {
+                const price = parseFloat(checkbox.dataset.price) || 0;
+                const name = checkbox.dataset.name;
+                
+                if (checkbox.type === 'number') {
+                    total += price * checkbox.value;
+                } else {
+                    total += price;
+                }
+                
+                selectedServices.push({ name, price });
+            });
+
+            document.getElementById('totalPrice').textContent = `₱${total.toLocaleString()}`;
+            document.getElementById('totalPrice').dataset.total = total;
+        }
+
+        function generateQuote() {
+            const total = parseFloat(document.getElementById('totalPrice').dataset.total);
+            if (total === 0) {
+                alert('Please select at least one service!');
+                return;
+            }
+
+            const quoteHTML = `
+                <div style="font-family: 'Times New Roman', serif; padding: 3rem 2rem; max-width: 700px; margin: 0 auto;">
+                    <div style="text-align: center; border-bottom: 3px double #333; padding-bottom: 2rem; margin-bottom: 2rem;">
+                        <h1 style="font-size: 2.2rem; margin: 0; color: #333;">SERVICE QUOTATION</h1>
+                        <p style="margin: 1rem 0 0 0; font-size: 1.1rem;"><strong>Jhon Sherwin Torillo</strong></p>
+                        <p style="margin: 0; font-size: 0.95rem;">Research Commission Services | Northern Mindanao, Philippines</p>
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">jantorilloj@gmail.com</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="padding: 1rem; font-weight: 600; width: 30%;">Quote Date:</td>
+                                <td style="padding: 1rem;">${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 1rem 1rem 2rem 1rem; font-weight: 600;">Quote No:</td>
+                                <td style="padding: 1rem 1rem 2rem 1rem;">#QT-${Date.now().toString().slice(-6)}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #333;">Selected Services:</h3>
+                        ${selectedServices.map(service => `
+                            <div style="display: flex; justify-content: space-between; padding: 0.75rem; background: #f8f9fa; margin-bottom: 0.5rem; border-radius: 8px;">
+                                <span>${service.name}</span>
+                                <strong>₱${service.price.toLocaleString()}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 1.5rem; border-radius: 15px; text-align: center; margin: 2rem 0;">
+                        <h2 style="margin: 0 0 0.5rem 0; font-size: 2rem;">TOTAL: ₱${total.toLocaleString()}</h2>
+                        <p style="margin: 0; opacity: 0.9;">50% Downpayment Required: ₱${(total * 0.5).toLocaleString()}</p>
+                    </div>
+
+                    <div style="background: #e8f5e8; padding: 1.5rem; border-radius: 10px; border-left: 4px solid #51cf66;">
+                        <h4 style="margin-top: 0; color: #2d5a2d;">Payment Terms:</h4>
+                        <ul style="margin: 0; padding-left: 1.5rem; line-height: 1.6;">
+                            <li>50% downpayment before work starts</li>
+                            <li>Balance before final delivery</li>
+                            <li>No refund policy once work begins</li>
+                            <li>Strictly confidential service</li>
+                        </ul>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #eee;">
+                        <p style="margin: 0 0 1rem 0; font-size: 0.9rem; color: #666;">
+                            Thank you for choosing Research Commission Pro!<br>
+                            Contact: jantorilloj@gmail.com
+                        </p>
+                        <div style="border-top: 1px solid #333; width: 200px; margin: 0 auto;"></div>
+                        <p style="margin: 1rem 0 0 0; font-weight: 600;">Jhon Sherwin J. Torillo</p>
+                        <p style="margin: 0; font-size: 0.9rem;">Data Analyst & Research Consultant</p>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('quoteContent').innerHTML = quoteHTML;
+            document.getElementById('quoteModal').style.display = 'block';
+        }
+
+        function saveQuote() {
+            const total = document.getElementById('totalPrice').dataset.total;
+            const quoteData = {
+                services: selectedServices,
+                total: total,
+                date: new Date().toISOString(),
+                id: Date.now()
+            };
+            
+            let savedQuotes = JSON.parse(localStorage.getItem('researchQuotes') || '[]');
+            savedQuotes.unshift(quoteData);
+            localStorage.setItem('researchQuotes', JSON.stringify(savedQuotes.slice(0, 50))); // Keep last 50
+            
+            alert('Quote saved! Check Templates > Saved Quotes');
+        }
+
+        function clearAll() {
+            document.querySelectorAll('.service-checkbox').forEach(cb => cb.checked = false);
+            updateCalculator();
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            document.querySelectorAll('[id]').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+            
+            document.querySelectorAll('.nav-item a').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function showCalculator() {
+            showSection('calculator');
+        }
+
+        // Client Form
+        document.getElementById('clientForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showReceipt();
+        });
+
+        // Receipt Generator
+        function showReceipt() {
+            const total = document.getElementById('totalPrice').dataset.total || 2700;
+            const clientName = document.getElementById('clientName')?.value || '[Client Name]';
+            const institution = document.getElementById('institution')?.value || '[Institution]';
+            const researchTitle = document.getElementById('researchTitle')?.value || '[Research Title]';
+            const refId = document.getElementById('refId')?.value || `[REF-${Date.now().toString().slice(-6)}]`;
+
+            document.getElementById('receiptContent').innerHTML = `
+                <div style="font-family: 'Times New Roman', serif; padding: 3rem 2rem; max-width: 650px; margin: 0 auto; background: white;">
+                    <!-- Receipt content exactly as you specified -->
+                    <div style="text-align: center; border-bottom: 3px double #333; padding-bottom: 1.5rem; margin-bottom: 2rem;">
+                        <h1 style="margin: 0; font-size: 1.8rem;">E-RECEIPT</h1>
+                        <p style="margin: 0.5rem 0;">Receipt Number: <strong>#REC-2026-${Math.floor(Math.random()*1000)}</strong></p>
+                        <p style="margin: 0.3rem 0;">Date issued: ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 2rem; text-align: center;">
+                        <strong>Jhon Sherwin Torillo</strong><br>
+                        Northern Mindanao, Philippines<br>
+                        Email: jantorilloj@gmail.com
+                    </div>
+                    
+                    <div style="border: 2px solid #333; padding: 1.5rem; margin-bottom: 2rem; border-radius: 10px;">
+                        <h3 style="margin-top: 0; text-align: center;">BILLED TO</h3>
+                        <p><strong>Client Name:</strong> ${clientName}</p>
+                        <p><strong>Institution:</strong> ${institution}</p>
+                        <p><strong>Research Title:</strong> ${researchTitle}</p>
+                    </div>
+                    
+                    <div style="border: 2px solid #333; padding: 1.5rem; margin-bottom: 2rem; border-radius: 10px;">
+                        <h3 style="margin-top: 0;">PAYMENT DETAILS</h3>
+                        <p><strong>Method:</strong> ${document.getElementById('paymentMethod')?.value || 'E-Wallet'} | 
+                           <strong>Reference ID:</strong> ${refId} | 
+                           <strong>Status:</strong> Fully Settled</p>
+                    </div>
+                    
+                    <table style="width: 100%; border-collapse: collapse; margin-bottom: 2rem;">
+                        <thead style="background: #f8f9fa;">
+                            <tr>
+                                <th style="border: 1px solid #333; padding: 1rem; text-align: left;">DESCRIPTION</th>
+                                <th style="border: 1px solid #333; padding: 1rem; text-align: center;">QTY</th>
+                                <th style="border: 1px solid #333; padding: 1rem; text-align: right;">RATE</th>
+                                <th style="border: 1px solid #333; padding: 1rem; text-align: right;">AMOUNT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${selectedServices.slice(0, 5).map(s => `
+                                <tr>
+                                    <td style="border: 1px solid #333; padding: 1rem; vertical-align: top;">${s.name}</td>
+                                    <td style="border: 1px solid #333; padding: 1rem; text-align: center;">1</td>
+                                    <td style="border: 1px solid #333; padding: 1rem; text-align: right;">₱${s.price.toLocaleString()}</td>
+                                    <td style="border: 1px solid #333; padding: 1rem; text-align: right;">₱${s.price.toLocaleString()}</td>
+                                </tr>
+                            `).join('')}
+                            ${selectedServices.length > 5 ? '<tr><td colspan="4" style="padding: 1rem; text-align: center; font-style: italic;">... and more services</td></tr>' : ''}
+                        </tbody>
+                    </table>
+                    
+                    <div style="border-top: 3px double #333; padding-top: 1.5rem;">
+                        <p><strong>Downpayment:</strong> ₱${(total * 0.5).toLocaleString()}</p>
+                        <p><strong>Final Payment:</strong> ₱${(total * 0.5).toLocaleString()}</p>
+                        <p style="font-size: 1.5rem; font-weight: bold; color: #28a745; margin-top: 1rem;">
+                            <strong>Total Paid: ₱${total.toLocaleString()}</strong>
+                        </p>
+                    </div>
+                    
+                    <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ddd; font-size: 0.9rem;">
+                        <h4>TERMS & CONDITIONS</h4>
+                        <ul style="line-height: 1.6;">
+                            <li>This receipt acknowledges complete payment</li>
+                            <li>All data treated with absolute confidentiality</li>
+                            <li>IP ownership transferred upon full payment</li>
+                        </ul>
+                        <p style="margin-top: 1rem; font-style: italic;">
+                            Thank you for your business!
+                        </p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('receiptModal').style.display = 'block';
+        }
+
+        function showCertificate() {
+            document.getElementById('certificateContent').innerHTML = `
+                <div style="font-family: 'Times New Roman', serif; padding: 4rem 3rem; max-width: 700px; margin: 0 auto; text-align: center; background: white;">
+                    <h1 style="font-size: 2.2rem; margin-bottom: 2.5rem; color: #333; text-transform: uppercase; letter-spacing: 3px; border-bottom: 3px double #333; padding-bottom: 1rem;">
+                        CERTIFICATE OF<br>STATISTICAL ANALYSIS
+                    </h1>
+                    
+                    <div style="text-align: justify; line-height: 1.8; margin-bottom: 3rem; font-size: 1.1rem;">
+                        <p>This is to certify that the undersigned has properly reviewed, validated, and analyzed the 
+                        <strong>statistical treatment</strong> used in the study entitled</p>
+                        
+                        <div style="background: #f8f9fa; padding: 1.5rem; margin: 2rem 0; border-left: 5px solid #667eea; font-size: 1.2rem; font-style: italic;">
+                            “THE RELATIONSHIP BETWEEN COMMUNICATION SKILLS AND SELF CONFIDENCE OF BTLED PRE-SERVICE TEACHERS IN A STATE UNIVERSITY OF NORTHERN MINDANAO”
+                            <br><br>
+                            <strong>by Gerra, Irish; Margate, Vanessa; and De la Peña, Francis Sarrah</strong>
+                        </div>
+                        
+                        <p>aligned with the research questions, hypotheses, research instrument/s, and data gathering procedures implemented.</p>
+                        
+                        <p style="margin-top: 2rem; font-style: italic;">
+                            This certification is issued at the request of the researchers named above. 
+                            Signed and given this <strong>1st day of May 2026</strong>.
+                        </p>
+                    </div>
+                    
+                    <div style="border-top: 3px double #333; padding-top: 3rem;">
+                        <div style="margin-bottom: 4rem;">
+                            <div style="border-bottom: 2px solid #333; width: 300px; margin: 0 auto 2rem; height: 1px;"></div>
+                            <h3 style="margin: 0; font-size: 1.4rem; font-weight: bold;">JHON SHERWIN J. TORILLO</h3>
+                            <p style="margin: 0.5rem 0 0 0; font-weight: 600; font-size: 1.1rem;">Data Analyst</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('certificateModal').style.display = 'block';
+        }
+
+        // Modal Controls
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function printQuote() {
+            window.print();
+        }
+
+        function shareQuote() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Research Commission Quote',
+                    text: `Total quote: ₱${document.getElementById('totalPrice').dataset.total}`,
+                    url: window.location.href
+                });
+            } else {
+                alert('Copy the quote and share manually');
+            }
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.querySelector('.nav-menu');
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // Initialize
+        updateCalculator();
+    </script>
+</body>
+</html>
